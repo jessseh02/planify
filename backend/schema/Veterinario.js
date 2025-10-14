@@ -1,0 +1,27 @@
+const mongoose = require("mongoose");
+
+const veterinarioSchema = new mongoose.Schema({
+    nome: { 
+        type: String, 
+        required: true 
+    },
+    email: { 
+        type: String, 
+        required: true, 
+        unique: true 
+    },
+    cpf: { 
+        type: String, 
+        required: true, 
+        unique: true 
+    },
+    crv: { 
+        type: String, 
+        required: true, 
+        unique: true 
+    }
+}, {
+    timestamps: true
+});
+
+module.exports = mongoose.model("Veterinario", veterinarioSchema);
